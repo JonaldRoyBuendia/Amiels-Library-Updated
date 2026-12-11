@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-sans: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --paper-canvas: #F7F3EA;
+    --paper-recessed: #EFE9DC;
+    --paper-vellum: #FCF9F3;
+    --ink-primary: #241811;
+    --ink-muted: #684C3B;
+    --rule-hairline: #D8CCB7;
+    --wood-walnut: #563826;
+    --wood-walnut-dark: #362419;
+    --foil-brass: #563826;
+    --ink-rubric: #9B2C2C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #EAE3D5;
+    color: var(--ink-primary);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile Book Aesthetics — Home Library Palette */
+.book-desk-bg {
+  background-color: #EAE3D5;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(252, 249, 243, 0.58) 0%, transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(86, 56, 38, 0.11) 0%, transparent 55%);
+}
+
+.book-cover-frame {
+  background-color: #563826;
+  border: 1px solid #563826;
+  box-shadow:
+    0 20px 44px -16px rgba(36, 24, 17, 0.44),
+    inset 0 1px 0 rgba(86, 56, 38, 0.36);
+}
+
+.book-page-stack {
+  box-shadow:
+    3px 3px 0 #EAE2D3,
+    4px 4px 0 #C4B59E,
+    7px 7px 0 #E2D9C6,
+    8px 8px 0 #B3A287,
+    0 18px 36px -14px rgba(36, 24, 17, 0.28);
+}
+
+.book-gutter-left {
+  background-image: linear-gradient(
+    to left,
+    rgba(86, 56, 38, 0.11) 0%,
+    rgba(86, 56, 38, 0.04) 12px,
+    rgba(86, 56, 38, 0.01) 24px,
+    transparent 42px
+  );
+}
+
+.book-gutter-right {
+  background-image: linear-gradient(
+    to right,
+    rgba(86, 56, 38, 0.10) 0%,
+    rgba(86, 56, 38, 0.03) 14px,
+    rgba(86, 56, 38, 0.01) 26px,
+    transparent 44px
+  );
+}
+
+.book-spine-crease {
+  background: linear-gradient(
+    to right,
+    rgba(36, 24, 17, 0.03) 0%,
+    rgba(36, 24, 17, 0.17) 45%,
+    rgba(252, 249, 243, 0.65) 52%,
+    rgba(36, 24, 17, 0.14) 60%,
+    rgba(36, 24, 17, 0.02) 100%
+  );
+}
+
+.book-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+}
+
+.book-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.85rem;
+  font-weight: 700;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.55rem;
+  margin-top: 0.18rem;
+  color: #563826;
+}
+
+.book-ruled-lines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(168, 134, 92, 0.24) 31px,
+    rgba(168, 134, 92, 0.24) 32px
+  );
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+  }
+  .book-cover-frame,
+  .book-page-stack {
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+}

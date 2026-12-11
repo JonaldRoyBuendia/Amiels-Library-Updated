@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.aistudio/
+.env*
+!.env.example
+api/.session_secret
+uploads/*
+!uploads/.gitkeep
+!uploads/.htaccess
+public/assets/aistudio/

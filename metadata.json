@@ -1,0 +1,6 @@
+{
+  "name": "Alderwood Academic Library",
+  "description": "Full-stack Library Management System with cataloguing, physical copy circulation, reservations, appointments, fines, reporting, and role-based Admin and Student portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

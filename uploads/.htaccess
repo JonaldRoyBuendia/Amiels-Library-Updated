@@ -1,0 +1,9 @@
+Options -Indexes
+
+# Prevent execution of any scripts inside uploaded covers directory
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh)$">
+  Require all denied
+</FilesMatch>

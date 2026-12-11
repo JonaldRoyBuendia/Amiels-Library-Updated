@@ -1,0 +1,37 @@
+AMIEL'S LIBRARY — XAMPP QUICK START
+
+This package is for a local XAMPP installation. It contains the built app,
+PHP API, database scripts, and this guide. Node.js is not needed to run it.
+
+1. Install XAMPP with Apache, PHP 8+, and MySQL/MariaDB.
+2. Extract the contents of this package into:
+   C:\xampp\htdocs\amiels-library\
+   Keep the root .htaccess file and the database folder.
+3. Open the XAMPP Control Panel and start Apache and MySQL.
+4. Open http://localhost/phpmyadmin/
+5. In phpMyAdmin, choose Import and import:
+   database/schema.sql
+   Then import:
+   database/seed.sql
+   The schema creates the library_management_system database. These scripts
+   are for a fresh demo installation; importing the schema drops existing
+   tables with the same names.
+6. Open http://localhost/amiels-library/
+
+If MySQL uses a different host, port, username, or password, edit
+api/config.php and update DB_HOST, DB_PORT, DB_USER, and DB_PASS.
+
+If requests return HTML instead of JSON, check that Apache's mod_rewrite is
+enabled and .htaccess overrides are allowed. The app requires Apache and
+MySQL/MariaDB to remain running while it is in use.
+
+The source repository excludes local profile uploads and the developer's
+session key. Seeded sample accounts have disabled passwords. To use admin
+features locally, register your own test account, then run this in phpMyAdmin:
+
+   UPDATE users SET role = 'admin', account_status = 'active'
+   WHERE email = 'your-registration-email';
+
+Uploaded files are stored in this installation's uploads folder. Use demo
+data only and never put real student information in a public repository or
+shared server.
